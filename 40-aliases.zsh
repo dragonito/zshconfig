@@ -20,8 +20,16 @@ alias edit='pad'
 
 ### Dev Shortcuts
 
-## vim startet Neovim
-alias vim='nvim'
+## vim startet Veil
+alias vim='veil'
 
 ## Ein Verzeichnis hoch
 alias ..='command cd ..'
+
+### Second Brain
+
+## Start Claude Code in the Second Brain (sb [question])
+# Runs in a subshell so the current directory stays unchanged.
+sb() {
+  ( cd ~/second-brain && claude "$@" )
+}
