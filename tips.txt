@@ -14,6 +14,7 @@ fzf      :: git checkout $(git branch | fzf) :: Branch interaktiv auswählen
 zoxide   :: z umwelt                    :: Springt in das meistgenutzte Verzeichnis, das "umwelt" enthält
 zoxide   :: z umw src                   :: Mehrere Teilbegriffe – Reihenfolge wie im Pfad
 zoxide   :: z umw<Space><Tab>           :: Interaktive Auswahl aller Treffer per fzf
+zoxide   :: zi                          :: Interaktiv aus allen gelernten Verzeichnissen wählen (fzf)
 zoxide   :: zz                          :: Zurück ins vorherige Verzeichnis (eigener Alias)
 zoxide   :: zoxide query -ls            :: Gelernte Verzeichnisse mit Score anzeigen
 
@@ -53,7 +54,31 @@ zsh      :: zhelp                       :: Übersicht deiner eigenen Aliases und
 zsh      :: zcheat rg                   :: Alle Tipps zu einem Tool
 zsh      :: Esc .  (bzw. Alt-.)         :: Letztes Argument des vorherigen Befehls einfügen
 zsh      :: !!                          :: Letzten Befehl wiederholen, z.B. "sudo !!"
+zsh      :: ../..                       :: Verzeichnis ohne cd betreten (AUTO_CD)
+zsh      :: →  (Pfeil rechts)           :: Grauen Autosuggestion-Vorschlag übernehmen
+zsh      ::  geheimer-befehl            :: Führendes Leerzeichen = landet nicht in der History
 
 brew     :: brew-add bat                :: Installieren UND ins Brewfile eintragen (statt brew install)
 brew     :: brew-unlisted               :: Was ist installiert, steht aber nicht im Brewfile?
 brew     :: brew-sync                   :: Neuer Mac: alles aus dem Brewfile installieren
+
+lazygit  :: lazygit                     :: Git-TUI: Stagen per Leertaste, Hunks mit Enter, ? zeigt alle Keys
+lazygit  :: lazygit log                 :: Direkt in die Log-Ansicht – interaktives Rebase mit e/s/f/d
+delta    :: git diff                    :: Läuft automatisch über delta; n/N springt zwischen Dateien
+delta    :: git show HEAD               :: Letzten Commit mit Syntax-Highlighting ansehen
+delta    :: git log -p -- path/file.php   :: Änderungshistorie einer Datei, schön formatiert
+tldr     :: tldr tar                    :: Kurze Praxisbeispiele statt Manpage (tldr --update aktualisiert)
+tldr     :: tldr -p linux ip            :: Seite für eine andere Plattform anzeigen
+bat      :: bat src/Kernel.php          :: Datei mit Syntax-Highlighting und Zeilennummern
+bat      :: bat -r 40:60 file.php       :: Nur Zeilen 40–60
+bat      :: bat -A .env                 :: Unsichtbare Zeichen anzeigen (Tabs, CRLF, Trailing Spaces)
+gh       :: gh pr create --web          :: PR aus dem aktuellen Branch im Browser anlegen
+gh       :: gh pr checkout 123          :: PR lokal auschecken
+gh       :: gh run watch                :: Laufende GitHub-Action live verfolgen
+glab     :: glab mr create --fill       :: Merge Request aus dem aktuellen Branch (GitLab)
+glab     :: glab ci view                :: Pipeline des aktuellen Branches interaktiv
+topgrade :: topgrade                    :: Alles auf einmal aktualisieren (brew, npm global, …)
+mole     :: mo clean --dry-run           :: Zeigt, was Mole aufräumen würde – IMMER zuerst so ausführen
+mole     :: mo analyze                  :: Visueller Speicher-Explorer: wo ist der Platz hin?
+mole     :: mo status                   :: Live-Dashboard: CPU, RAM, Disk, Netzwerk
+claude   :: sb "frage"                  :: Claude im aktuellen Ordner mit Second Brain starten, z. B. sb "was steht an?"
