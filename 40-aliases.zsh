@@ -28,8 +28,19 @@ alias ..='command cd ..'
 
 ### Second Brain
 
-## Start Claude Code in the Second Brain (sb [question])
-# Runs in a subshell so the current directory stays unchanged.
+# Path to the Second Brain: Google Drive on the Mac, ~/second-brain elsewhere
+if [[ -d "$HOME/Library/CloudStorage/GoogleDrive-robin@rwillig.de/Meine Ablage/Second Brain" ]]; then
+  typeset -g SECOND_BRAIN="$HOME/Library/CloudStorage/GoogleDrive-robin@rwillig.de/Meine Ablage/Second Brain"
+else
+  typeset -g SECOND_BRAIN="$HOME/second-brain"
+fi
+
+## Claude im aktuellen Ordner mit Second Brain starten (Argumente gehen an claude): sb [frage]
 sb() {
-  ( cd ~/second-brain && claude "$@" )
+  if [[ ! -d "$SECOND_BRAIN" ]]; then
+    print -u2 "Second Brain nicht gefunden: $SECOND_BRAIN (läuft Google Drive?)"
+    return 1
+  fi
+  # Work in the current directory; add the Second Brain and load its CLAUDE.md/AGENTS.md
+  CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir "$SECOND_BRAIN" "$@"
 }
