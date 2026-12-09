@@ -5,6 +5,9 @@
 # NIEMALS:         brew bundle cleanup  – deinstalliert alles, was hier nicht steht!
 
 
+# --- Taps --------------------------------------------------------------
+tap "0x1b2c/veil"                # Veil (https://github.com/0x1b2c/Veil)
+
 # --- Shell -------------------------------------------------------------
 brew "zsh"
 brew "starship"                  # Prompt
@@ -53,6 +56,7 @@ cask "signal"
 cask "chatgpt"
 cask "jetbrains-toolbox"
 cask "zed"
+cask "0x1b2c/veil/veil"          # Neovim-GUI, Ziel von alias vim; nach der Installation einmal freigeben/anmelden
 cask "markedit"
 cask "stats"
 cask "tidal"
