@@ -3,9 +3,6 @@
 # Zoxide: smarter directory jumping (keep builtin cd)
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
-  ## Zum häufig genutzten Verzeichnis springen: z <teil>
-  # (Hinweis: überschreibt zoxides interaktives zi)
-  alias zi='z'
   ## Zurück ins vorherige Verzeichnis
   alias zz='z -'
 fi
@@ -22,6 +19,8 @@ if command -v fzf >/dev/null 2>&1; then
     _fzf_compgen_path() { fd --hidden --exclude .git . "$1"; }
     _fzf_compgen_dir()  { fd --type d --hidden --exclude .git . "$1"; }
   fi
+  command -v bat >/dev/null 2>&1 && \
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range :200 {}'"
   command -v eza >/dev/null 2>&1 && \
     export FZF_ALT_C_OPTS="--preview 'eza -T -L 2 --color=always {} | head -100'"
   source <(fzf --zsh)
