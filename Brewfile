@@ -6,7 +6,7 @@
 
 
 # --- Taps --------------------------------------------------------------
-tap "0x1b2c/veil"                # Veil (https://github.com/0x1b2c/Veil)
+tap "0x1b2c/veil", trusted: true # Veil (https://github.com/0x1b2c/Veil); Drittanbieter-Tap, muss vertraut werden
 
 # --- Shell -------------------------------------------------------------
 brew "zsh"
@@ -56,7 +56,7 @@ cask "signal"
 cask "chatgpt"
 cask "jetbrains-toolbox"
 cask "zed"
-cask "0x1b2c/veil/veil"          # Neovim-GUI, Ziel von alias vim; nach der Installation einmal freigeben/anmelden
+cask "0x1b2c/veil/veil"          # Neovim-GUI, Ziel von alias vim
 cask "markedit"
 cask "stats"
 cask "tidal"
