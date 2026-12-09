@@ -23,9 +23,6 @@ alias edit='pad'
 ## vim startet Veil
 alias vim='veil'
 
-## Ein Verzeichnis hoch
-alias ..='command cd ..'
-
 ### Second Brain
 
 # Path to the Second Brain: Google Drive on the Mac, ~/second-brain elsewhere
