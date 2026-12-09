@@ -31,38 +31,46 @@ The setup is optimized for a modern development workflow focused on:
 
 _Add a screenshot here._
 
-## Requirements
-
-### macOS
-
-The configuration is primarily developed and tested on macOS.
-
-### Homebrew
+## Installation (new Mac)
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+git clone https://github.com/dragonito/zshconfig.git ~/zshconfig
+~/zshconfig/bootstrap.sh
+exec zsh
 ```
 
-### Recommended packages
+`bootstrap.sh` is idempotent and never removes anything:
 
-```bash
-brew install zsh starship eza zoxide ripgrep fd fzf
-```
+1. installs Homebrew if missing
+2. installs everything from the `Brewfile` (`brew bundle install --no-upgrade`)
+3. links `~/.zshrc → ~/zshconfig/zshrc` and `~/.zshrc.d → ~/zshconfig` (existing files are moved to `*.backup-<date>`)
+4. sets git defaults (`fetch.prune`, delta as pager) only if they are not set yet
 
-### Fonts
+## Packages (Brewfile)
 
-- Monaspace Argon
-- Symbols Nerd Font
+All tools and apps live in the `Brewfile`.
 
-## Installation
+| Command | What it does |
+|---|---|
+| `brew-add <name>` / `brew-add --cask <name>` | install **and** add to Brewfile |
+| `brew-rm <name>` | uninstall and remove from Brewfile |
+| `brew-sync` | install everything missing (never uninstalls) |
+| `brew-check` | show what is missing |
+| `brew-unlisted` | show installed packages not in the Brewfile (read-only) |
 
-```bash
-git clone https://github.com/dragonito/zshconfig.git ~/dotfiles/zshconfig
-```
+> ⚠️ **Never run `brew bundle cleanup`** (or `brew bundle install --cleanup`).
+> It uninstalls every package that is not listed in the Brewfile – including apps like Slack, 1Password or Tunnelblick.
 
-```bash
-ln -sf ~/dotfiles/zshconfig/.zshrc ~/.zshrc
-```
+## Help
+
+| Command | What it does |
+|---|---|
+| `zhelp [filter]` | own aliases & functions (documented via `## ` comments) |
+| `zcheat [tool]` / `zcheat -i` | cheatsheet for installed tools (`tips.txt`) |
+| `ztip [tool]` | random tip – also shown once a day on shell start (`ZTIP_MODE=daily\|always\|off`) |
+
+Conventions in `*.zsh` files: `### Group` starts a group, `## Description` documents the next alias/function.
+Tips go into `tips.txt` as `tool :: command :: description`.
 
 ## Included Components
 
